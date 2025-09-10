@@ -47,7 +47,7 @@ export const useThemeStore = create<ThemeState>()(
     {
       name: 'theme-store',
       storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({mode: state.mode}),
+      partialize: ({resolved, mode}) => ({mode, resolved}),
     }
   )
 )

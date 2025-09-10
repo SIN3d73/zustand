@@ -2,8 +2,6 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { immer } from 'zustand/middleware/immer'
 
-type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'error'
-
 export type AuthUser = {
   id: string
   email: string
@@ -11,7 +9,6 @@ export type AuthUser = {
 }
 
 type AuthState = {
-  status: AuthStatus
   user: AuthUser | null
   token: string | null
   error: string | null
@@ -28,7 +25,7 @@ async function fakeApiLogin(email: string, password: string): Promise<{ user: Au
   if (!email || !password) {
     throw new Error('Email and password are required')
   }
-  if (password !== 'password') {
+  if (password !== 'test1234') {
     throw new Error('Invalid credentials')
   }
 
@@ -41,14 +38,12 @@ async function fakeApiLogin(email: string, password: string): Promise<{ user: Au
 export const useAuthStore = create<AuthState>()(
   persist(
     immer((set) => ({
-      status: 'idle',
       user: null,
       token: null,
       error: null,
 
       login: async (email, password) => {
         set((s) => {
-          s.status = 'loading'
           s.error = null
         })
         try {
@@ -56,13 +51,11 @@ export const useAuthStore = create<AuthState>()(
           set((s) => {
             s.user = user
             s.token = token
-            s.status = 'authenticated'
             s.error = null
           })
         } catch (err) {
           const message = err instanceof Error ? err.message : 'Login failed'
           set((s) => {
-            s.status = 'error'
             s.error = message
             s.user = null
             s.token = null
@@ -75,7 +68,6 @@ export const useAuthStore = create<AuthState>()(
         set((s) => {
           s.user = null
           s.token = null
-          s.status = 'idle'
           s.error = null
         })
       },
@@ -101,9 +93,7 @@ export const useAuthStore = create<AuthState>()(
   )
 )
 
-export const selectAuthStatus = (s: AuthState) => s.status
 export const selectUser = (s: AuthState) => s.user
-export const selectToken = (s: AuthState) => s.token
 export const selectError = (s: AuthState) => s.error
-export const selectIsAuthenticated = (s: AuthState) => s.status === 'authenticated'
+export const selectIsAuthenticated = (s: AuthState) => !!s.token
 export const selectLogout = (s: AuthState) => s.logout
