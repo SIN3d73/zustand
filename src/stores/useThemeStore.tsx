@@ -52,6 +52,5 @@ export const useThemeStore = create<ThemeState>()(
   )
 )
 
-// Selectors
 export const selectThemeMode = (s: ThemeState) => s.mode
 export const selectResolvedTheme = (s: ThemeState) => s.resolved

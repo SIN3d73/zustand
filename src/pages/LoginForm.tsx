@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react'
-import { selectError, useAuthStore } from '../stores/useAuthStore'
+import { useLogin } from '../stores/useAuthStore'
 import { useNavigate } from 'react-router-dom';
 
 export default function LoginForm() {
@@ -7,8 +7,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState('test1234')
   const navigate = useNavigate();
 
-  const login = useAuthStore((s) => s.login)
-  const error = useAuthStore(selectError)
+  const login = useLogin();
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -16,7 +15,7 @@ export default function LoginForm() {
       await login(email, password)
       navigate('/')
     } catch {
-      // error already in store
+      alert('Invalid credentials')
     }
   }
 
@@ -40,7 +39,6 @@ export default function LoginForm() {
       <button type="submit">
         Sign in
       </button>
-      {!!error && <div style={{ color: 'crimson' }}>{error}</div>}
     </form>
   )
 }

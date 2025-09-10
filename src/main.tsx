@@ -9,6 +9,9 @@ import Users from './pages/Users'
 import UserDetails from './pages/UserDetails'
 import NotFound from './pages/NotFound'
 import LoginForm from './pages/LoginForm.tsx';
+import { useAuthStore } from './stores/useAuthStore.tsx';
+
+window.token = `Bearer ${useAuthStore.getState().token}`;
 
 const router = createBrowserRouter([
   {
@@ -16,7 +19,7 @@ const router = createBrowserRouter([
     children: [
       {path: 'login', element: <LoginForm/>},
       {
-        element:  <RootLayout/>, children: [
+        element: <RootLayout/>, children: [
           {index: true, element: <Home/>},
           {path: 'about', element: <About/>},
           {path: 'users', element: <Users/>},
@@ -27,6 +30,7 @@ const router = createBrowserRouter([
     ],
   },
 ])
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RouterProvider router={router}/>

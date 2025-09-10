@@ -1,15 +1,14 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { selectIsAuthenticated, selectLogout, selectUser, useAuthStore } from '../stores/useAuthStore.tsx';
+import { useIsAuthenticated, useLogout, useUser } from '../stores/useAuthStore.tsx';
 import { ThemeSwitcher } from '../components/ThemeSwitcherComponent.tsx';
 import { ProtectedRoute } from '../components/ProtectedRoute.tsx';
 
 export default function RootLayout() {
   const linkStyle: React.CSSProperties = {marginRight: 12}
   const activeStyle: React.CSSProperties = {textDecoration: 'underline'}
-  const logout = useAuthStore(selectLogout)
-  const isAuthed = useAuthStore(selectIsAuthenticated)
-  const user = useAuthStore(selectUser)
-
+  const logout = useLogout()
+  const isAuthed = useIsAuthenticated()
+  const user = useUser()
 
   return (
     <div>
