@@ -21,8 +21,8 @@ export default function RootLayout() {
         <NavLink to="/" end style={({isActive}) => ({...linkStyle, ...(isActive ? activeStyle : {})})}>
           Home
         </NavLink>
-        <NavLink to="/about" style={({isActive}) => ({...linkStyle, ...(isActive ? activeStyle : {})})}>
-          About
+        <NavLink to="/todo-list" style={({isActive}) => ({...linkStyle, ...(isActive ? activeStyle : {})})}>
+          TodoList
         </NavLink>
         <NavLink to="/users" style={({isActive}) => ({...linkStyle, ...(isActive ? activeStyle : {})})}>
           Users

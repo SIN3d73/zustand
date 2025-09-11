@@ -4,7 +4,7 @@ import './index.css'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import RootLayout from './layouts/RootLayout'
 import Home from './pages/Home'
-import About from './pages/About'
+import TodoList from './pages/TodoList'
 import Users from './pages/Users'
 import UserDetails from './pages/UserDetails'
 import NotFound from './pages/NotFound'
@@ -21,7 +21,7 @@ const router = createBrowserRouter([
       {
         element: <RootLayout/>, children: [
           {index: true, element: <Home/>},
-          {path: 'about', element: <About/>},
+          {path: 'todo-list', element: <TodoList/>},
           {path: 'users', element: <Users/>},
           {path: 'users/:id', element: <UserDetails/>},
           {path: '*', element: <NotFound/>},
