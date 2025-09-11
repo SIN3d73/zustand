@@ -21,6 +21,9 @@ export default function RootLayout() {
         <NavLink to="/" end style={({isActive}) => ({...linkStyle, ...(isActive ? activeStyle : {})})}>
           Home
         </NavLink>
+        <NavLink to="/counter" style={({isActive}) => ({...linkStyle, ...(isActive ? activeStyle : {})})}>
+          Counter
+        </NavLink>
         <NavLink to="/todo-list" style={({isActive}) => ({...linkStyle, ...(isActive ? activeStyle : {})})}>
           TodoList
         </NavLink>
@@ -30,7 +33,9 @@ export default function RootLayout() {
       </nav>
 
       <ProtectedRoute>
-        <Outlet/>
+        <div style={{paddingLeft: 16}}>
+          <Outlet/>
+        </div>
       </ProtectedRoute>
     </div>
   )

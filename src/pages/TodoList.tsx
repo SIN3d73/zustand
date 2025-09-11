@@ -37,8 +37,8 @@ export default function TodoList() {
   };
 
   return (
-    <div style={{maxWidth: '600px', margin: '0 auto', padding: '20px'}}>
-      <h1>Simple Todo List</h1>
+    <div style={{maxWidth: '600px', margin: '0 auto'}}>
+      <h1>Todo list with immer</h1>
 
       <div style={{marginBottom: '20px', display: 'flex', gap: '8px'}}>
         <input
