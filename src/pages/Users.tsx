@@ -1,17 +1,13 @@
 import { Link } from 'react-router-dom'
-
-const mockUsers = [
-  { id: '1', name: 'Ada Lovelace' },
-  { id: '2', name: 'Alan Turing' },
-  { id: '3', name: 'Grace Hopper' },
-]
+import { useGetAllUsers } from '../stores/useUsersStore'
 
 export default function Users() {
+  const users = useGetAllUsers()
   return (
     <section>
       <h1>Users</h1>
       <ul>
-        {mockUsers.map((u) => (
+        {users.map((u) => (
           <li key={u.id}>
             <Link to={`/users/${u.id}`}>{u.name}</Link>
           </li>
